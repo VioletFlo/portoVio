@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portofolio — violet</title>
+  <meta name="description" content="Portofolio pribadi — violet. Frontend developer, desainer UI/UX, dan pembuat produk digital.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f8fb;
+      --card:#ffffff;
+      --text:#0f1724;
+      --muted:#617083;
+      --accent:#6366f1;
+      --glass:rgba(255,255,255,0.6);
+      --shadow:0 6px 20px rgba(20,31,54,0.08);
+    }
+    [data-theme='dark']{
+      --bg:#071024;
+      --card:#071829;
+      --text:#e6eef8;
+      --muted:#9fb0c8;
+      --accent:#7c5cff;
+      --glass:rgba(255,255,255,0.03);
+      --shadow:0 8px 30px rgba(2,6,23,0.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;
+      background:linear-gradient(180deg,var(--bg),#ffffff);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:32px;
+    }
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+    }
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:28px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#3b82f6);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:var(--shadow)
+    }
+    nav{display:flex;gap:16px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .cta{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;box-shadow:var(--shadow)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center;margin-bottom:36px}
+    .intro{background:var(--card);padding:28px;border-radius:14px;box-shadow:var(--shadow)}
+    .intro h1{margin:0 0 6px;font-size:28px}
+    .intro p.lead{margin:0 0 18px;color:var(--muted)}
+    .buttons{display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700;background:transparent;border:1px solid rgba(99,102,241,0.12);color:var(--accent)}
+    .card{background:var(--card);padding:20px;border-radius:12px;box-shadow:var(--shadow)}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0}
+    .project{border-radius:12px;overflow:hidden;background:linear-gradient(180deg,rgba(0,0,0,0.02),transparent);}
+    .project img{width:100%;height:140px;object-fit:cover;display:block}
+    .project .meta{padding:12px}
+
+    /* Skills + contact */
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:36px}
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .skill{background:var(--glass);padding:8px 10px;border-radius:999px;font-weight:600;color:var(--text)}
+
+    footer{margin-top:40px;text-align:center;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .projects{grid-template-columns:repeat(2,1fr)}
+      .split{grid-template-columns:1fr}
+      nav{display:none}
+    }
+    @media (max-width:560px){
+      body{padding:18px}
+      .projects{grid-template-columns:1fr}
+      .logo{width:40px;height:40px}
+    }
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .flex{display:flex;gap:10px;align-items:center}
+    .chip{padding:6px 10px;border-radius:999px;background:var(--glass);font-weight:700}
+
+    /* Contact form */
+    form input,form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(5,10,20,0.06);background:transparent;color:var(--text);resize:none}
+    .success{padding:12px;background:linear-gradient(90deg,#10b98122,#34d39922);border-radius:8px;color:#065f46;border:1px solid #6ee7b72b}
+  </style>
+</head>
+<body>
+  <div class="container" id="site">
+    <header>
+      <div class="brand">
+        <div class="logo">NV</div>
+        <div>
+          <div style="font-weight:800">violet</div>
+          <div class="muted" style="font-size:13px">Frontend Developer • UI/UX • Designer</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="flex">
+        <button id="themeToggle" class="chip" title="Toggle theme">🌙</button>
+        <a class="cta" href="#contact">Hire me</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="intro">
+        <h1>Hi — saya violet.</h1>
+        <p class="lead">Saya membuat antarmuka yang indah dan pengalaman digital yang mudah digunakan. Saya spesialis frontend yang fokus pada performa & aksesibilitas.</p>
+        <div class="buttons">
+          <a class="btn" href="#projects">Lihat proyek</a>
+          <a class="btn" href="#contact">Pesan konsultasi</a>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:10px;align-items:center">
+          <div class="card" style="flex:1">
+            <div style="font-weight:700">2+ tahun</div>
+            <div class="muted" style="font-size:13px">Pengalaman bekerja di startup & freelance</div>
+          </div>
+          <div class="card" style="width:120px;text-align:center">
+            <div style="font-weight:800;font-size:18px">80+</div>
+            <div class="muted" style="font-size:12px">Jam coding / minggu</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><rect width='56' height='56' rx='10' fill='%23c7d2fe'/><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-size='20' fill='white'>NV</text></svg>" alt="avatar" style="width:56px;height:56px;border-radius:10px;object-fit:cover">
+          <div>
+            <div style="font-weight:800">violet</div>
+            <div class="muted" style="font-size:13px">Jakarta, Indonesia</div>
+          </div>
+        </div>
+        <div class="muted" style="font-size:14px">Saya membantu tim & perusahaan membuat produk yang dapat diskalakan dan mudah digunakan. Beberapa teknologi: HTML, CSS, JavaScript, React.</div>
+        <div style="margin-top:12px" class="flex">
+          <a class="btn" href="#contact">Kontak</a>
+          <a class="btn" href="#projects">Portofolio</a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projects">
+      <h2>Proyek terbaru</h2>
+      <div class="projects">
+        <article class="project card">
+          <img src="https://picsum.photos/seed/p1/800/400" alt="Project 1 preview">
+          <div class="meta">
+            <div style="font-weight:800">Aplikasi Manajemen Tugas</div>
+            <div class="muted" style="font-size:13px">React • Tailwind • Firebase</div>
+          </div>
+        </article>
+        <article class="project card">
+          <img src="https://picsum.photos/seed/p2/800/400" alt="Project 2 preview">
+          <div class="meta">
+            <div style="font-weight:800">Landing Page Produk</div>
+            <div class="muted" style="font-size:13px">HTML • CSS • Performance Optimized</div>
+          </div>
+        </article>
+        <article class="project card">
+          <img src="https://picsum.photos/seed/p3/800/400" alt="Project 3 preview">
+          <div class="meta">
+            <div style="font-weight:800">Dashboard Analitik</div>
+            <div class="muted" style="font-size:13px">Vue • D3 • Charts</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="card">
+        <h3>Keahlian</h3>
+        <div class="skills" style="margin-top:10px">
+          <span class="skill">HTML</span>
+          <span class="skill">CSS</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">React</span>
+          <span class="skill">Figma</span>
+          <span class="skill">Accessibility</span>
+        </div>
+        <div style="margin-top:14px" class="muted">Level: Advanced — fokus pada performa & pengalaman pengguna.</div>
+      </div>
+
+      <div class="card" id="contact">
+        <h3>Kontak</h3>
+        <form id="contactForm" style="margin-top:12px">
+          <label class="muted">Nama</label>
+          <input type="text" id="name" placeholder="Nama lengkap" required>
+          <label class="muted" style="margin-top:8px">Email</label>
+          <input type="email" id="email" placeholder="email@contoh.com" required>
+          <label class="muted" style="margin-top:8px">Pesan</label>
+          <textarea id="message" placeholder="Apa yang bisa saya bantu?" rows="4" requireds></textarea>
+          <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
+            <button type="submit" class="cta">Kirim</button>
+            <div id="formStatus" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year">2025</span> violet — Dibuat dengan ❤️
+    </footer>
+  </div>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle using localStorage
+    const toggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if(saved === 'dark') document.documentElement.setAttribute('data-theme','dark');
+    toggle.textContent = saved === 'dark' ? '☀️' : '🌙';
+
+    toggle.addEventListener('click', ()=>{
+      const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next === 'dark' ? 'dark' : '');
+      toggle.textContent = next === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('theme', next);
+    });
+
+    // Contact form (demo) — this does not send emails, only simulates submit
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        status.innerHTML = '<div class="muted">Mohon lengkapi semua field.</div>';
+        return;
+      }
+      // Simple email pattern check
+      const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if(!pattern.test(email)){
+        status.innerHTML = '<div class="muted">Email tidak valid.</div>';
+        return;
+      }
+
+      // Simulate sending
+      status.innerHTML = '<div class="success">Pesan dikirim! Saya akan menghubungi Anda dalam 1-2 hari kerja.</div>';
+      form.reset();
+
+      // Here you could integrate with Formspree, Netlify Forms, or your own backend.
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const href = a.getAttribute('href');
+        if(href === '#') return;
+        const el = document.querySelector(href);
+        if(el){
+          e.preventDefault();
+          el.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      });
+    });
+  </script>
+</body>
+</html>
